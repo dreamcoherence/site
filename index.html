@@ -105,9 +105,9 @@
   .seq-orn svg { width:44px; height:44px; display:block; overflow:visible; }
   .seq-orn .s { fill:none; stroke:currentColor; stroke-width:2.2; stroke-opacity:0.78; }
   .seq-orn .b { fill:var(--gold); }
-  .seq-orn .halo { transform-origin:50px 50px; }
+  .seq-orn .halo, .seq-orn .b { transform-box:fill-box; transform-origin:center; }
   /* the marks emerge as the hero does: the bindu first, then the field draws out from it */
-  .page.active .seq-orn .b { animation:binduIn 0.9s cubic-bezier(0.16,1,0.3,1) 0.5s backwards; transform-origin:50px 50px; }
+  .page.active .seq-orn .b { animation:binduIn 0.9s cubic-bezier(0.16,1,0.3,1) 0.5s backwards; }
   .page.active .seq-orn .s { stroke-dasharray:1; animation:fieldDraw 1.8s cubic-bezier(0.45,0,0.2,1) 0.9s backwards; }
   .page.active .seq-orn .halo { animation:haloIn 2.4s ease-out 0.9s backwards; }
   @keyframes binduIn { from { transform:scale(0); } }
@@ -269,7 +269,7 @@
     <div class="seq" aria-label="site sections">
       <a class="seq-card reveal" data-nav="work" href="/work"><span class="seq-orn" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle class="s" pathLength="1" cx="36.5" cy="50" r="27"/><circle class="s" pathLength="1" cx="63.5" cy="50" r="27"/><circle class="b" cx="50" cy="50" r="5"/></svg></span><span class="seq-name">The Work</span><span class="seq-line">Why waking life behaves like a dream, and what that makes&nbsp;possible.</span></a>
       <a class="seq-card reveal" data-nav="practice" href="/practice"><span class="seq-orn" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle class="s" pathLength="1" cx="26" cy="50" r="24"/><circle class="s" pathLength="1" cx="50" cy="50" r="24"/><circle class="s" pathLength="1" cx="74" cy="50" r="24"/><circle class="b" cx="50" cy="50" r="5"/></svg></span><span class="seq-name">Practice</span><span class="seq-line">The daily art of lucidity: simple practices for waking, dream, and&nbsp;sleep.</span></a>
-      <a class="seq-card reveal" href="/foundation"><span class="seq-orn" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bindu-halo"><stop offset="0" stop-color="#ECCD7C" stop-opacity="0.75"/><stop offset="0.35" stop-color="#ECCD7C" stop-opacity="0.28"/><stop offset="1" stop-color="#ECCD7C" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="50" cy="50" r="40" fill="url(#bindu-halo)"/><circle class="b" cx="50" cy="50" r="9"/></svg></span><span class="seq-name">The Foundation</span><span class="seq-line">Essay I: The Nature of the World and the Work of a&nbsp;Life.</span></a>
+      <a class="seq-card reveal" href="/foundation"><span class="seq-orn" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bindu-halo"><stop offset="0" stop-color="#ECCD7C" stop-opacity="0.75"/><stop offset="0.35" stop-color="#ECCD7C" stop-opacity="0.28"/><stop offset="1" stop-color="#ECCD7C" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="50" cy="44" r="36" fill="url(#bindu-halo)"/><circle class="b" cx="50" cy="44" r="9"/><line class="s" pathLength="1" x1="8" y1="66" x2="92" y2="66"/></svg></span><span class="seq-name">The Foundation</span><span class="seq-line">Essay I: The Nature of the World and the Work of a&nbsp;Life.</span></a>
     </div>
     <!-- III. SEVEN NIGHTS — the offering and the single capture. Subscribing begins the seven letters;
          the Sunday Transmissions continue from there (one Beehiiv list, welcome automation = Seven Nights). -->
