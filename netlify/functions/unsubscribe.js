@@ -26,6 +26,6 @@ exports.handler = async (event) => {
   return {
     statusCode: 200,
     headers: { 'Content-Type': 'text/html' },
-    body: '<html><body style="margin:0;background:#0A0E1A;min-height:100vh;display:flex;align-items:center;justify-content:center;"><div style="font-family:Georgia,serif;max-width:480px;text-align:center;color:#F0EFE8;padding:40px;"><p>The practice pauses here.</p><p style="color:#8a8f9c;margin-top:16px;">Whenever it calls again, the door stays open at <a href="https://dreamcoherence.com" style="color:#C49A4F;">dreamcoherence.com</a>.</p></div></body></html>',
+    body: '<html><body style="margin:0;background:#FAF7F0;min-height:100vh;display:flex;align-items:center;justify-content:center;"><div style="font-family:Georgia,serif;max-width:480px;text-align:center;color:#111111;padding:40px;"><p>The practice pauses here.</p><p style="color:#6B6157;margin-top:16px;">Whenever it calls again, the door stays open at <a href="https://dreamcoherence.com" style="color:#73532D;">dreamcoherence.com</a>.</p></div></body></html>',
   };
 };

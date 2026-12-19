@@ -82,7 +82,9 @@
   .hero { min-height:84vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; max-width:1000px; margin:0 auto; padding:110px 0 40px; }
   .hero-mark { position:relative; width:clamp(190px,24vw,260px); aspect-ratio:1; margin-bottom:52px; }
   .hero-mark::before { content:''; position:absolute; inset:-45%; border-radius:50%; background:radial-gradient(circle, rgba(255,250,236,0.95) 0%, rgba(236,205,124,0.30) 26%, rgba(229,211,190,0.16) 46%, transparent 68%); animation:glow 9s ease-in-out infinite alternate; }
-  .hero-mark img { position:relative; display:block; width:100%; height:100%; animation:markBreathe 9s ease-in-out infinite alternate; }
+  .hero-mark img, .hero-mark canvas { position:relative; display:block; width:100%; height:100%; animation:markBreathe 9s ease-in-out infinite alternate; }
+  .hero-mark canvas { position:absolute; inset:0; }
+  .hero-mark.drawn img { visibility:hidden; }
   @keyframes markBreathe { from { transform:scale(1); } to { transform:scale(1.03); } }
   @keyframes glow { from { opacity:0.75; transform:scale(0.97); } to { opacity:1; transform:scale(1.04); } }
   .hero-promise { font-family:var(--display); font-style:italic; font-weight:400; font-size:clamp(28px,4.4vw,50px); line-height:1.2; letter-spacing:0.005em; color:var(--ink); max-width:820px; margin:0 auto; text-wrap:balance; }
@@ -205,7 +207,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .page.active .reveal { animation:none; }
-    .hero-mark::before, .hero-mark img, .ornament svg { animation:none; }
+    .hero-mark::before, .hero-mark img, .hero-mark canvas, .ornament svg { animation:none; }
     .markg { transition:none; }
     html { scroll-behavior:auto; }
   }
@@ -407,6 +409,64 @@
   }
     document.querySelectorAll('.ornament svg').forEach(s=>renderMark(s.id));
 
+  // The mark draws itself into being: the golden thread unwinds from the bindu outward along the
+  // spiral's own path, then light travels the thread every few breaths. Each pixel of the metallic
+  // mark is timed by its place on the phi spiral (r = a·φ^(θ/2π)), so the gold itself is drawn,
+  // not a mask laid over it. Reduced motion, or no canvas: the still image stays.
+  function prefersStill(){ return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  const heroMark=(function(){
+    const holder=document.querySelector('.hero-mark'), img=holder&&holder.querySelector('img');
+    if(!holder||!img||prefersStill()) return { draw(){} };
+    const CX=357.3/720, CY=359.0/720, A=235/720, B=Math.log(1.6180339887)/(2*Math.PI), T0=-30, T1=4.75, TAU=2*Math.PI;
+    let cv, ctx, W, src, out, idx, tn, raf=0, phase='idle', t0=0, nextShimmer=0, visible=true;
+    function build(){
+      const css=holder.clientWidth||240; W=Math.min(720, Math.round(css*Math.min(window.devicePixelRatio||1,2)));
+      cv=document.createElement('canvas'); cv.width=cv.height=W; cv.setAttribute('aria-hidden','true');
+      ctx=cv.getContext('2d',{willReadFrequently:true}); ctx.drawImage(img,0,0,W,W);
+      src=ctx.getImageData(0,0,W,W).data; out=ctx.createImageData(W,W);
+      const cx=CX*W, cy=CY*W, a=A*W, list=[], times=[];
+      for(let y=0;y<W;y++) for(let x=0;x<W;x++){
+        const i=y*W+x; if(src[i*4+3]===0) continue;
+        const dx=x-cx, dy=y-cy, r=Math.hypot(dx,dy)+1e-3; let th=Math.atan2(dy,dx); if(th<0) th+=TAU;
+        const t=th+TAU*Math.round((Math.log(r/a)/B-th)/TAU);
+        list.push(i); times.push((Math.max(t,T0)-T0)/(T1-T0));
+      }
+      idx=Int32Array.from(list); tn=Float32Array.from(times);
+      holder.appendChild(cv); holder.classList.add('drawn');
+    }
+    function paint(p, s){
+      const d=out.data; d.fill(0);
+      for(let j=0;j<idx.length;j++){
+        const i=idx[j]*4, t=tn[j];
+        let rev=(p-t)/0.02; if(rev<=0) continue; if(rev>1) rev=1;
+        let g=0; const e=(p-t)/0.035; if(p<1.04) g=Math.exp(-e*e)*0.7;
+        if(s>-1){ const f=(s-t)/0.05; g+=Math.exp(-f*f)*0.42; }
+        d[i]=src[i]+(255-src[i])*g; d[i+1]=src[i+1]+(250-src[i+1])*g; d[i+2]=src[i+2]+(225-src[i+2])*g*0.8; d[i+3]=src[i+3]*rev;
+      }
+      ctx.putImageData(out,0,0);
+    }
+    const ease=x=>x<0?0:x>1?1:0.5-0.5*Math.cos(Math.PI*x);
+    function frame(now){
+      raf=0; if(!visible||document.hidden){ return; }
+      if(phase==='draw'){
+        const k=(now-t0)/5200; paint(-0.03+1.1*ease(k), -2);
+        if(k>=1){ phase='rest'; nextShimmer=now+4200; paint(1.2,-2); }
+      } else if(phase==='rest'){
+        if(now>=nextShimmer){ phase='shimmer'; t0=now; }
+      } else if(phase==='shimmer'){
+        const k=(now-t0)/3400; paint(1.2, -0.1+1.25*k);
+        if(k>=1){ phase='rest'; nextShimmer=now+8000; paint(1.2,-2); }
+      }
+      raf=requestAnimationFrame(frame);
+    }
+    function wake(){ if(!raf) raf=requestAnimationFrame(frame); }
+    if('IntersectionObserver' in window) new IntersectionObserver(es=>{ visible=es[0].isIntersecting; if(visible) wake(); }).observe(holder);
+    document.addEventListener('visibilitychange', wake);
+    function draw(){ if(!idx) return; phase='draw'; t0=performance.now(); paint(-1,-2); wake(); }
+    (img.decode?img.decode():Promise.resolve()).then(()=>{ try{ build(); draw(); }catch(e){ holder.classList.remove('drawn'); } });
+    return { draw };
+  })();
+
   const pages=document.querySelectorAll('.page');
   const validIds=['home','work','practice','dialogue','about','patronage'];
   function pathToId(p){ const seg=(p||'/').replace(/^\/+|\/+$/g,'').toLowerCase(); return validIds.includes(seg)?seg:'home'; }
@@ -442,6 +502,7 @@
       return;
     }
     showPage(id);
+    if(id==='home') heroMark.draw();
     if(push && history.pushState) history.pushState({id}, '', id==='home'?'/':'/'+id);
     window.scrollTo({top:0,behavior:'instant'});
   }
