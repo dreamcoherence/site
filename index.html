@@ -94,15 +94,31 @@
   .ornament svg { width:30px; height:30px; opacity:0.85; transform-origin:50% 50%; animation:markTurn 120s linear infinite; }
   .chap-title { font-family:var(--display); font-style:italic; font-weight:400; font-size:clamp(25px,3.6vw,31px); color:var(--umber); margin:28px 0 30px; }
   .chap-orn { display:flex; justify-content:center; margin:80px 0 0; padding-top:42px; border-top:1px solid var(--hairline); color:var(--umber); }
-  .chap-orn svg { width:22px; height:22px; opacity:0.55; }
+  .chap-orn svg { width:40px; height:40px; overflow:visible; }
+  .chap-orn svg [stroke] { stroke-width:2.6; stroke-opacity:0.78; }
+  .chap-orn svg circle[style] { fill:var(--gold) !important; }
+  .chap-orn .thread { stroke:var(--gold); stroke-opacity:1; }
+  .prose .turn em, .movement .turn em { font-style:normal; }
 
   /* The sequence: three doorways */
   .seq { max-width:640px; margin:36px auto 92px; padding:0 32px; }
   .seq-card { display:block; padding:34px 0; border-top:1px solid var(--hairline); text-decoration:none; }
   .seq-card:last-child { border-bottom:1px solid var(--hairline); }
   .seq-card:hover .seq-name { color:var(--umber); }
-  .seq-orn { display:block; margin-bottom:14px; color:var(--umber); }
-  .seq-orn svg { width:32px; height:32px; opacity:0.7; display:block; }
+  .seq-orn { display:block; margin-bottom:16px; color:var(--umber); }
+  .seq-orn svg { width:44px; height:44px; display:block; overflow:visible; }
+  .seq-orn .s { fill:none; stroke:currentColor; stroke-width:2.2; stroke-opacity:0.78; }
+  .seq-orn .b { fill:var(--gold); }
+  .seq-orn .halo, .seq-orn .b { transform-box:fill-box; transform-origin:center; }
+  /* the marks emerge as the hero does: the bindu first, then the field draws out from it */
+  .page.active .seq-orn .b { animation:binduIn 0.9s cubic-bezier(0.16,1,0.3,1) 0.5s backwards; }
+  .page.active .seq-orn .s { stroke-dasharray:1; animation:fieldDraw 1.8s cubic-bezier(0.45,0,0.2,1) 0.9s backwards; }
+  .page.active .seq-orn .halo { animation:haloIn 2.4s ease-out 0.9s backwards; }
+  @keyframes binduIn { from { transform:scale(0); } }
+  @keyframes fieldDraw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes haloIn { from { opacity:0; transform:scale(0.4); } }
+  .seq-card:hover .halo { animation:haloBreathe 3.2s ease-in-out infinite; }
+  @keyframes haloBreathe { 50% { transform:scale(1.12); opacity:0.8; } }
   .seq-name { display:block; font-family:var(--display); font-style:italic; font-size:22px; color:var(--ink); margin-bottom:8px; transition:color .3s; }
   .seq-line { display:block; font-size:17px; line-height:1.6; color:var(--ink-dim); }
 
@@ -208,6 +224,7 @@
   .inquire-note { font-family:var(--util); font-size:11px; color:var(--ink-faint); margin-top:22px; letter-spacing:0.04em; text-wrap:balance; }
 
   @media (prefers-reduced-motion: reduce) {
+    .page.active .seq-orn .b, .page.active .seq-orn .s, .page.active .seq-orn .halo, .seq-card:hover .halo { animation:none; }
     .page.active .reveal { animation:none; }
     .hero-mark::before, .hero-mark img, .hero-mark canvas, .ornament svg { animation:none; }
     .markg { transition:none; }
@@ -254,9 +271,9 @@
          one arising) · the vesica chain (waking, dream, sleep as one continuum) · the golden spiral (the
          source becoming). Circles and the bindu only; meaning carried by relation, not decoration. -->
     <div class="seq" aria-label="site sections">
-      <a class="seq-card reveal" data-nav="work" href="/work"><span class="seq-orn" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="36.5" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="63.5" cy="50" r="27" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="50" cy="50" r="4" style="fill:var(--gold-soft)"/></svg></span><span class="seq-name">The Work</span><span class="seq-line">Why waking life behaves like a dream, and what that makes&nbsp;possible.</span></a>
-      <a class="seq-card reveal" data-nav="practice" href="/practice"><span class="seq-orn" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="26" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="74" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="2.8"/><circle cx="50" cy="50" r="4" style="fill:var(--gold-soft)"/></svg></span><span class="seq-name">Practice</span><span class="seq-line">The daily art of lucidity: simple practices for waking, dream, and&nbsp;sleep.</span></a>
-      <a class="seq-card reveal" href="/foundation"><span class="seq-orn" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="8.5" style="fill:var(--gold-soft)"/></svg></span><span class="seq-name">The Foundation</span><span class="seq-line">The founding essay: The Nature of the World and the Work of a&nbsp;Life.</span></a>
+      <a class="seq-card reveal" data-nav="work" href="/work"><span class="seq-orn" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle class="s" pathLength="1" cx="36.5" cy="50" r="27"/><circle class="s" pathLength="1" cx="63.5" cy="50" r="27"/><circle class="b" cx="50" cy="50" r="5"/></svg></span><span class="seq-name">The Work</span><span class="seq-line">Why waking life behaves like a dream, and what that makes&nbsp;possible.</span></a>
+      <a class="seq-card reveal" data-nav="practice" href="/practice"><span class="seq-orn" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle class="s" pathLength="1" cx="26" cy="50" r="24"/><circle class="s" pathLength="1" cx="50" cy="50" r="24"/><circle class="s" pathLength="1" cx="74" cy="50" r="24"/><circle class="b" cx="50" cy="50" r="5"/></svg></span><span class="seq-name">Practice</span><span class="seq-line">The daily art of lucidity: simple practices for waking, dream, and&nbsp;sleep.</span></a>
+      <a class="seq-card reveal" href="/foundation"><span class="seq-orn" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="bindu-halo"><stop offset="0" stop-color="#ECCD7C" stop-opacity="0.75"/><stop offset="0.35" stop-color="#ECCD7C" stop-opacity="0.28"/><stop offset="1" stop-color="#ECCD7C" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="50" cy="44" r="36" fill="url(#bindu-halo)"/><circle class="b" cx="50" cy="44" r="9"/><line class="s" pathLength="1" x1="8" y1="66" x2="92" y2="66"/></svg></span><span class="seq-name">The Foundation</span><span class="seq-line">Essay I: The Nature of the World and the Work of a&nbsp;Life.</span></a>
     </div>
     <!-- III. SEVEN NIGHTS — the offering and the single capture. Subscribing begins the seven letters;
          the Sunday Transmissions continue from there (one Beehiiv list, welcome automation = Seven Nights). -->
@@ -274,7 +291,7 @@
       <div class="eyebrow reveal" style="margin-bottom:20px;">The Work</div>
       <h1 class="page-title reveal">A dream never feels like a dream. It feels like&nbsp;this.</h1>
       <div class="epigraph reveal">
-        <p>Zhuang Zhou dreamed he was a butterfly, fluttering freely, with no thought of the man. Then he woke, and there the man was. And he could not say whether he was a man who had dreamed the butterfly, or a butterfly now dreaming the man. This is called the transformation of&nbsp;things.<span class="attr">Zhuangzi · fourth century BC</span></p>
+        <p>Zhuang Zhou dreamed he was a butterfly, fluttering freely, with no thought of the man. Then he woke, and there the man was. And he could not say whether he was a man who had dreamed the butterfly, or a butterfly now dreaming the man. This is called the transformation of&nbsp;things.<span class="attr">The butterfly dream · China, fourth century BCE</span></p>
       </div>
 
       <div class="chap-orn reveal" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="50" r="4.5" style="fill:var(--gold-soft)"/></svg></div>
@@ -285,7 +302,7 @@
       <p class="reveal">Stay with it, and something else becomes impossible to ignore. The same morning, met with wonder or with worry, is a different morning. The morning has not changed. The way you met it&nbsp;has.</p>
       <p class="turn reveal">Experience comes to feel less like something happening to you, and more like something happening with&nbsp;you. The world comes to feel less like a machine, and more like a&nbsp;dream.</p>
 
-      <div class="chap-orn reveal" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><line x1="8" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="4.5" style="fill:var(--gold-soft)"/></svg></div>
+      <div class="chap-orn reveal" aria-hidden="true"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><line class="thread" x1="8" y1="50" x2="92" y2="50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="4.5" style="fill:var(--gold-soft)"/></svg></div>
       <div class="chap-title reveal">The Golden Thread</div>
       <p class="reveal">A life is closer to a melody than a&nbsp;plan.</p>
       <p class="reveal">Certain notes keep sounding: a love, a longing, a labor, a question you never finish answering. Heard alone, each is only a note. Heard together, they are one theme, finding its&nbsp;harmony.</p>
@@ -295,7 +312,7 @@
       <div class="chap-title reveal">True Freedom</div>
       <p class="reveal">The world remains vivid. The body remains human. Love, work, mystery, and tension&nbsp;remain.</p>
       <p class="reveal">What changes is the way life can move through&nbsp;you.</p>
-      <p class="turn reveal">Some call this integration <em>liberated while living</em>. Awake in the dream, and <span class="gold">dreaming it&nbsp;well.</span></p>
+      <p class="turn reveal">The sages of India called this <em>liberation while living</em>. Awake in the dream, and <span class="gold">dreaming it&nbsp;well.</span></p>
 
       <div class="ornament reveal" aria-hidden="true"><svg id="orn-work" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"></svg></div>
 
@@ -317,11 +334,11 @@
         <div class="practice">
           <div class="practice-name">Seven Nights</div>
           <p class="practice-line dim">The Living Dream. The Threshold. Remember the Night. The Golden Thread. The Keeping. The Turn. The Way of Ways. Seven letters,&nbsp;free.</p>
-          <a class="offer-btn" id="startTonight" href="/">Start tonight</a>
+          <a class="offer-btn" id="startTonight" href="/">Begin</a>
         </div>
         <div class="practice">
           <div class="practice-name">Threshold</div>
-          <p class="practice-line dim">A course devoted to the path: waking life, the sleep of clear light, and the spiral that deepens with every&nbsp;morning.</p>
+          <p class="practice-line dim">Eight passages through the path: waking life, the sleep of clear light, and the spiral that deepens with every&nbsp;morning.</p>
           <a class="offer-btn" data-inquire="threshold" href="#">Answer the call</a>
         </div>
         <div class="practice">
@@ -343,7 +360,7 @@
       <h1 class="page-title reveal">When the work becomes&nbsp;personal.</h1>
       <p class="reveal">Some doors open only in&nbsp;conversation.</p>
       <p class="dim reveal">Bring what is real. That is the only&nbsp;preparation.</p>
-      <div class="offer-detail reveal">45 minutes · $108</div>
+      <div class="offer-detail reveal">45 minutes · by video · $108</div>
       <div class="offer-actions reveal"><a class="offer-btn" href="https://cal.com/dreamcoherence/presence" target="_blank" rel="noopener">Request a time</a></div>
       <div class="offer-note reveal">This is a contemplative meeting, not therapy or crisis support.</div>
       <p class="flow-link reveal"><a data-nav="about" href="/about">Where this work comes&nbsp;from&nbsp;→</a></p>
@@ -379,6 +396,7 @@
   <footer>
     <div class="footer-social">
       <a href="https://www.instagram.com/dreamcoherence/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.youtube.com/channel/UCshj8aRQ6WJnYAHIK7QLEzw" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></a>
       <a href="https://x.com/dreamcoherence" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
     </div>
     <div class="footer-sig">Recognize the dream in order to author it on purpose.</div>
@@ -476,7 +494,7 @@
     home:['Dream Coherence · Become lucid within the dream of life','Become lucid within the dream of life. A living practice of awareness, freedom, and flourishing.'],
     work:['The Work · Dream Coherence','Why waking life behaves like a dream, and what that makes possible.'],
     practice:['Practice · Dream Coherence','The daily art of lucidity: simple practices for waking, dream, and sleep. Begin with Seven Nights, free.'],
-    dialogue:['Dialogue · Dream Coherence','A private contemplative conversation. 45 minutes.'],
+    dialogue:['Dialogue · Dream Coherence','A private contemplative conversation. 45 minutes, by video.'],
     about:['About · Dream Coherence','Where this work comes from: the lineages and the life that carry it.'],
     patronage:['Patronage · Dream Coherence','Supporting the work.']
   };
@@ -566,7 +584,7 @@
   const inquireEmail=document.getElementById('inquireEmail');
   const inquireSend=document.getElementById('inquireSend');
   const inquireCopy={
-    threshold:{ eyebrow:'THRESHOLD', title:'Leave your email and we\u2019ll be in touch about the founding\u00a0cohort.' },
+    threshold:{ eyebrow:'THRESHOLD', title:'Leave your email and we\u2019ll write when Threshold\u00a0opens.' },
     retreat:  { eyebrow:'DARK ROOM RETREAT', title:'Leave your email and we\u2019ll be in touch about the\u00a0retreats.' },
     immersion:{ eyebrow:'IMMERSION', title:'Leave your email and we\u2019ll be in touch when immersions\u00a0open.' },
   };

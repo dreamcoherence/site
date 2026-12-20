@@ -7,9 +7,9 @@
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://dreamcoherence.com/foundation">
 <title>Foundation · The Nature of the World and the Work of a Life · Dream Coherence</title>
-<meta name="description" content="The founding essay of Dream Coherence. Every moment comes into being for the first and only time.">
+<meta name="description" content="The first essay of Dream Coherence. Every moment comes into being for the first and only time.">
 <meta property="og:title" content="Foundation · The Nature of the World and the Work of a Life">
-<meta property="og:description" content="The founding essay of Dream Coherence. Every moment comes into being for the first and only time.">
+<meta property="og:description" content="The first essay of Dream Coherence. Every moment comes into being for the first and only time.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://dreamcoherence.com/foundation">
 <meta property="og:site_name" content="Dream Coherence">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Golden dawn over still water, with the words: Live the dream awake.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Foundation · The Nature of the World and the Work of a Life">
-<meta name="twitter:description" content="The founding essay of Dream Coherence. Every moment comes into being for the first and only time.">
+<meta name="twitter:description" content="The first essay of Dream Coherence. Every moment comes into being for the first and only time.">
 <meta name="twitter:image" content="https://dreamcoherence.com/og-image.jpg">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -122,7 +122,7 @@
   <main>
     <header class="essay-head">
       <img class="essay-mark" src="/mark-luminous-alpha.webp" width="720" height="720" alt="">
-      <div class="eyebrow">The Founding Essay</div>
+      <div class="eyebrow">Essay I</div>
       <h1>Foundation</h1>
       <p class="subtitle">The Nature of the World and the Work of a&nbsp;Life</p>
       <p class="meta">13 minute read</p>
@@ -168,7 +168,7 @@
     <section class="after" id="seven-nights" aria-label="Seven Nights">
       <div class="eyebrow">Seven Nights</div>
       <div class="t-line">Nothing changes overnight. Until one morning, everything&nbsp;has.</div>
-      <p class="t-sub">A free practice in seven&nbsp;emails.</p>
+      <p class="t-sub">A free practice in seven&nbsp;letters.</p>
       <div class="signup-form"><input type="email" id="emailInput" placeholder="your email" aria-label="email"><button id="subBtn">Receive</button></div>
       <div class="onward"><a href="/work">The Work&nbsp;→</a><a href="/practice">Practice&nbsp;→</a></div>
     </section>
@@ -177,10 +177,11 @@
   <footer>
     <div class="footer-social">
       <a href="https://www.instagram.com/dreamcoherence/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.youtube.com/channel/UCshj8aRQ6WJnYAHIK7QLEzw" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor" stroke="none"/></svg></a>
       <a href="https://x.com/dreamcoherence" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
     </div>
     <div class="footer-sig">Recognize the dream in order to author it on purpose.</div>
-    <div class="footer-links"><a href="/work">The Work</a><a href="/practice">Practice</a><a href="/foundation">Foundation</a><a href="/dialogue">Dialogue</a><a href="/about">About</a><a href="/patronage">Patronage</a></div>
+    <div class="footer-links"><a href="/work">The Work</a><a href="/practice">Practice</a><a href="/dialogue">Dialogue</a><a href="/foundation">Foundation</a><a href="/about">About</a><a href="/patronage">Patronage</a></div>
     <div class="footer-copy">© Dream Coherence. All recognitions are the reader&rsquo;s own. <span class="footer-bindu">◯</span></div>
   </footer>
 </div>
@@ -203,7 +204,7 @@
       try {
         const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
         const r=await fetch('/.netlify/functions/subscribe',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email, tz}) });
-        if(r.ok){ document.querySelector('.signup-form').innerHTML='<div class="signup-confirm">Check your inbox. The first note is on its\u00a0way.</div>'; }
+        if(r.ok){ document.querySelector('.signup-form').innerHTML='<div class="signup-confirm">Check your inbox. The first letter is on its\u00a0way.</div>'; }
         else { subBtn.textContent='Try again'; subBtn.disabled=false; }
       } catch(e){ subBtn.textContent='Try again'; subBtn.disabled=false; }
     }
