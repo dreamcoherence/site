@@ -1,23 +1,39 @@
-// Drip: hourly. Reads drip_night, drip_start, drip_tz from Beehiiv custom fields.
+// Drip: runs at 33 minutes past every hour (UTC); sends only in the 3 PM hour
+// US Eastern, so every letter arrives at 3:33 PM ET, daylight saving included.
+// Reads drip_night and drip_start from Beehiiv custom fields.
+// Letter n is due on the nth Eastern calendar day after signup:
+// Night One the day after signup, whatever the signup hour.
+// One letter per subscriber per run, and one qualifying run per day,
+// so nobody gets two letters in a day and none is skipped.
 const { sendNight } = require('./_mail.js');
 const BATCH_CAP = 40;
+const SEND_TZ = 'America/New_York';
+const SEND_HOUR = 15;
 
-function isTimeToSend(tz, emailIndex) {
-  try {
-    const now = new Date();
-    const localHour = parseInt(new Intl.DateTimeFormat('en-US', {
-      timeZone: tz, hour: 'numeric', hour12: false
-    }).format(now), 10);
-    if (emailIndex <= 7) return localHour === 15;
-    return localHour === 10;
-  } catch { return true; }
+function zonedParts(ms, tz) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: tz, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hour12: false,
+  }).formatToParts(new Date(ms));
+  const get = (t) => parseInt(parts.find(p => p.type === t).value, 10);
+  return { y: get('year'), m: get('month'), d: get('day'), h: get('hour') % 24 };
 }
 
-function daysSince(startTime) {
-  return Math.floor((Date.now() - startTime) / (24 * 60 * 60 * 1000));
+// Days since 1970-01-01 of the calendar date in tz.
+function dayNumber(ms, tz = SEND_TZ) {
+  const { y, m, d } = zonedParts(ms, tz);
+  return Math.round(Date.UTC(y, m - 1, d) / 86400000);
+}
+
+function isSendHour(nowMs = Date.now()) {
+  return zonedParts(nowMs, SEND_TZ).h === SEND_HOUR;
+}
+
+function isDue(startTime, next, nowMs = Date.now()) {
+  return dayNumber(nowMs) - dayNumber(startTime) >= next;
 }
 
 exports.handler = async () => {
+  if (!isSendHour()) { console.log('[drip] outside the 3 PM Eastern hour'); return { statusCode: 200, body: '{}' }; }
   const pubId = process.env.BEEHIIV_PUBLICATION_ID;
   const apiKey = process.env.BEEHIIV_API_KEY;
   if (!pubId || !apiKey) { console.log('[drip] missing credentials'); return { statusCode: 200, body: '{}' }; }
@@ -46,7 +62,6 @@ exports.handler = async () => {
         const fields = sub.custom_fields || [];
         const nightField = fields.find(f => f.name === 'drip_night');
         const startField = fields.find(f => f.name === 'drip_start');
-        const tzField    = fields.find(f => f.name === 'drip_tz');
         if (!nightField || !startField) continue;
 
         const lastSent = parseInt(String(nightField.value ?? ''), 10);
@@ -54,12 +69,9 @@ exports.handler = async () => {
         if (isNaN(lastSent) || isNaN(startTime) || lastSent >= 8) continue;
 
         const next = lastSent + 1;
-        if (daysSince(startTime) < next) continue;
+        if (!isDue(startTime, next)) continue;
 
-        const tz = (tzField && tzField.value) ? tzField.value : 'America/New_York';
-        if (!isTimeToSend(tz, next)) continue;
-
-        console.log(`[drip] sending email ${next} to ${sub.email} (tz: ${tz})`);
+        console.log(`[drip] sending email ${next} to ${sub.email}`);
         const sent = await sendNight(sub.email, next);
         if (sent.ok) {
           const patchRes = await fetch(`https://api.beehiiv.com/v2/publications/${pubId}/subscriptions/${sub.id}`, {
@@ -84,3 +96,5 @@ exports.handler = async () => {
   console.log(`[drip] scanned ${scanned}, sent ${sentCount}`);
   return { statusCode: 200, body: JSON.stringify({ scanned, sent: sentCount }) };
 };
+
+exports._test = { dayNumber, isSendHour, isDue };

@@ -3,4 +3,4 @@
   functions = "netlify/functions"
 
 [functions."letters-drip"]
-  schedule = "@hourly"
+  schedule = "33 * * * *"
