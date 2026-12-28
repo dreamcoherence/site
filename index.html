@@ -218,6 +218,9 @@
   .inquire-title { font-family:var(--display); font-style:italic; font-size:22px; color:var(--ink); margin-bottom:26px; text-wrap:balance; }
   #inquireEmail { display:block; width:100%; background:#fff; border:1px solid var(--hairline-strong); border-radius:999px; color:var(--ink); font-family:var(--body); font-size:16px; padding:14px 22px; margin-bottom:14px; outline:none; transition:border-color .2s, box-shadow .2s; }
   #inquireEmail:focus { border-color:var(--gold); box-shadow:0 0 0 4px rgba(236,205,124,0.28); }
+  #inquireMessage { display:block; width:100%; background:#fff; border:1px solid var(--hairline-strong); border-radius:18px; color:var(--ink); font-family:var(--body); font-size:16px; line-height:1.5; padding:14px 22px; margin-bottom:18px; outline:none; resize:vertical; transition:border-color .2s, box-shadow .2s; }
+  #inquireMessage[hidden] { display:none; }
+  #inquireMessage:focus { border-color:var(--gold); box-shadow:0 0 0 4px rgba(236,205,124,0.28); }
   .inquire-send { font-family:var(--util); font-size:11px; font-weight:500; letter-spacing:0.22em; color:var(--ink); background:linear-gradient(180deg, #F3DB98, var(--gold-soft)); border:1px solid rgba(115,83,45,0.28); border-radius:999px; padding:13px 32px; cursor:pointer; transition:filter .2s; text-transform:uppercase; }
   .inquire-send:hover { filter:brightness(1.04); }
   .inquire-send:disabled { opacity:0.6; cursor:default; }
@@ -358,11 +361,14 @@
     <div class="page-inner prose">
       <div class="eyebrow reveal" style="margin-bottom:20px;">Dialogue</div>
       <h1 class="page-title reveal">When the work becomes&nbsp;personal.</h1>
+      <div class="epigraph reveal">
+        <p>Pharaoh had two dreams in one night, and no one in Egypt could read them. A man was brought up from the dungeon to try. He said, &ldquo;It is not in me.&rdquo; Then he told the king what the dreams meant, and what to do about the&nbsp;grain.<span class="attr">Joseph before Pharaoh · Genesis 41</span></p>
+      </div>
       <p class="reveal">Some doors open only in&nbsp;conversation.</p>
+      <p class="reveal">Brian is taking on a few people for private work. Bring what is in front of you: a choice, a relationship, a piece of work, a dream that will not leave. We look at what it is asking, what you are already making of it, and what you would do&nbsp;next.</p>
       <p class="dim reveal">Bring what is real. That is the only&nbsp;preparation.</p>
-      <div class="offer-detail reveal">45 minutes · by video · $108</div>
-      <div class="offer-actions reveal"><a class="offer-btn" href="https://cal.com/dreamcoherence/presence" target="_blank" rel="noopener">Request a time</a></div>
-      <div class="offer-note reveal">This is a contemplative meeting, not therapy or crisis support.</div>
+      <div class="offer-actions reveal"><a class="offer-btn" data-inquire="dialogue" href="#">Write to Brian</a></div>
+      <div class="offer-note reveal">What you say stays private. This is a contemplative meeting, not therapy, crisis support, or legal, medical or financial&nbsp;advice.</div>
       <p class="flow-link reveal"><a data-nav="about" href="/about">Where this work comes&nbsp;from&nbsp;→</a></p>
     </div>
   </section>
@@ -413,8 +419,9 @@
     <div class="inquire-eyebrow" id="inquireEyebrow">INQUIRY</div>
     <div class="inquire-title" id="inquireTitle">Leave your email and we’ll be in touch.</div>
     <input type="email" id="inquireEmail" placeholder="your email" aria-label="email">
+    <textarea id="inquireMessage" rows="4" maxlength="2000" placeholder="a line or two about what brings you" aria-label="message" hidden></textarea>
     <button id="inquireSend" class="inquire-send">Send</button>
-    <div class="inquire-note">Your address goes to desk@dreamcoherence.com. Nothing is shared.</div>
+    <div class="inquire-note" id="inquireNote">Your address goes to desk@dreamcoherence.com. Nothing is shared.</div>
   </div>
 </div>
   <script>
@@ -494,7 +501,7 @@
     home:['Dream Coherence · Become lucid within the dream of life','Become lucid within the dream of life. A living practice of awareness, freedom, and flourishing.'],
     work:['The Work · Dream Coherence','Why waking life behaves like a dream, and what that makes possible.'],
     practice:['Practice · Dream Coherence','The daily art of lucidity: simple practices for waking, dream, and sleep. Begin with Seven Nights, free.'],
-    dialogue:['Dialogue · Dream Coherence','A private contemplative conversation. 45 minutes, by video.'],
+    dialogue:['Dialogue · Dream Coherence','Private conversation with Brian, founder of Dream Coherence, about what is in front of you.'],
     about:['About · Dream Coherence','Where this work comes from: the lineages and the life that carry it.'],
     patronage:['Patronage · Dream Coherence','Supporting the work.']
   };
@@ -586,14 +593,20 @@
   const inquireCopy={
     threshold:{ eyebrow:'THRESHOLD', title:'Leave your email and we\u2019ll write when Threshold\u00a0opens.' },
     retreat:  { eyebrow:'DARK ROOM RETREAT', title:'Leave your email and we\u2019ll be in touch about the\u00a0retreats.' },
+    dialogue: { eyebrow:'DIALOGUE', title:'Write to\u00a0Brian.', note:'This goes to desk@dreamcoherence.com. Nothing is shared. Keep the details for when we speak.' },
     immersion:{ eyebrow:'IMMERSION', title:'Leave your email and we\u2019ll be in touch when immersions\u00a0open.' },
   };
+  const inquireMessage=document.getElementById('inquireMessage');
+  const inquireNote=document.getElementById('inquireNote');
+  const inquireNoteDefault=inquireNote.textContent;
   let currentTopic='threshold', lastTrigger=null;
   function openInquire(topic){
     currentTopic=topic; lastTrigger=document.activeElement;
     const c=inquireCopy[topic]||inquireCopy.threshold;
     inquireEyebrow.textContent=c.eyebrow;
     inquireTitle.innerHTML=c.title;
+    inquireMessage.value=''; inquireMessage.hidden=topic!=='dialogue';
+    inquireNote.textContent=c.note||inquireNoteDefault;
     inquireEmail.value=''; inquireEmail.style.display='block';
     inquireSend.textContent='Send'; inquireSend.disabled=false; inquireSend.style.display='inline-block';
     inquireOverlay.hidden=false;
@@ -611,10 +624,10 @@
     inquireSend.textContent='\u00b7\u00b7\u00b7'; inquireSend.disabled=true;
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      const r=await fetch('/.netlify/functions/inquire',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email, topic:currentTopic, tz}) });
+      const r=await fetch('/.netlify/functions/inquire',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email, topic:currentTopic, tz, message:currentTopic==='dialogue'?inquireMessage.value.trim():undefined}) });
       if(r.ok){
         inquireTitle.innerHTML='Received. We\u2019ll be in\u00a0touch.';
-        inquireEmail.style.display='none';
+        inquireEmail.style.display='none'; inquireMessage.hidden=true;
         inquireSend.style.display='none';
         setTimeout(closeInquire, 2400);
       } else {
