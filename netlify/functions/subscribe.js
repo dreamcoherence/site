@@ -1,94 +1,68 @@
-// Subscribe: add to Beehiiv, send orientation, store drip state in custom fields
+// Subscribe: put the address on the Beehiiv list, set the drip fields, send the orientation.
+// Answers ok only when the letters will really come, so the page never promises one that will not.
 const { sendNight } = require('./_mail.js');
 
+const reply = (statusCode, body) => ({ statusCode, body: JSON.stringify(body) });
+
 exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') return { statusCode: 405, body: JSON.stringify({ error: 'Method not allowed' }) };
+  if (event.httpMethod !== 'POST') return reply(405, { error: 'Method not allowed' });
   let email, tz;
-  try { ({ email, tz } = JSON.parse(event.body || '{}')); } catch { return { statusCode: 400, body: JSON.stringify({ error: 'Bad request' }) }; }
+  try { ({ email, tz } = JSON.parse(event.body || '{}')); } catch { return reply(400, { error: 'Bad request' }); }
   const valid = typeof email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  if (!valid) return { statusCode: 400, body: JSON.stringify({ error: 'Invalid email' }) };
+  if (!valid) return reply(400, { error: 'Invalid email' });
   email = email.trim().toLowerCase();
   tz = (typeof tz === 'string' && tz.length > 1) ? tz : 'America/New_York';
-  console.log('[subscribe] email:', email, 'tz:', tz);
 
-  const pubId = process.env.BEEHIIV_PUBLICATION_ID;
-  const apiKey = process.env.BEEHIIV_API_KEY;
-  const now = Date.now();
+  const base = `https://api.beehiiv.com/v2/publications/${process.env.BEEHIIV_PUBLICATION_ID}/subscriptions`;
+  const headers = { 'Authorization': `Bearer ${process.env.BEEHIIV_API_KEY}`, 'Content-Type': 'application/json' };
+  const dripFields = [
+    { name: 'drip_night', value: '0' },
+    { name: 'drip_start', value: String(Date.now()) },
+    { name: 'drip_tz', value: tz },
+  ];
 
-  let subId = null;
-  let alreadyInDrip = false;
   try {
-    const createRes = await fetch(`https://api.beehiiv.com/v2/publications/${pubId}/subscriptions`, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        email,
-        reactivate_existing: false,
-        send_welcome_email: false,
-        utm_source: 'dreamcoherence.com',
-        utm_medium: 'website',
-        custom_fields: [
-          { name: 'drip_night', value: '0' },
-          { name: 'drip_start', value: String(now) },
-          { name: 'drip_tz', value: tz },
-        ],
-      }),
-    });
-    const createBody = await createRes.text();
-    console.log('[subscribe] create status:', createRes.status, 'body:', createBody.slice(0, 200));
-    let createData = {};
-    try { createData = JSON.parse(createBody); } catch {}
-    subId = createData?.data?.id;
-
-    if (!subId) {
-      // Look up existing subscriber
-      const lookupUrl = `https://api.beehiiv.com/v2/publications/${pubId}/subscriptions/by_email/${encodeURIComponent(email)}?expand=custom_fields`;
-      const lookup = await fetch(lookupUrl, {
-        headers: { 'Authorization': `Bearer ${apiKey}` },
-      });
-      const lookupData = await lookup.json();
-      subId = lookupData?.data?.id;
-      console.log('[subscribe] lookup found id:', subId);
-      const fields = lookupData?.data?.custom_fields || [];
-      const nightField = fields.find(f => f.name === 'drip_night');
-      if (nightField && nightField.value && String(nightField.value) !== '0') {
-        console.log('[subscribe] already in drip at night', nightField.value);
-        alreadyInDrip = true;
-      }
+    // Someone partway through keeps their place. Someone who finished, or who left and has
+    // come back through the form, starts again from the beginning.
+    const found = await fetch(`${base}/by_email/${encodeURIComponent(email)}?expand=custom_fields`, { headers });
+    const existing = found.ok ? (await found.json())?.data : null;
+    if (existing) {
+      const field = (existing.custom_fields || []).find(f => f.name === 'drip_night');
+      const night = parseInt(String(field?.value ?? ''), 10);
+      if (existing.status === 'active' && night > 0 && night < 8) return reply(200, { ok: true, status: 'exists' });
     }
-  } catch (e) { console.log('[subscribe] beehiiv error:', e.message); }
 
-  if (alreadyInDrip) {
-    return { statusCode: 200, body: JSON.stringify({ ok: true, status: 'exists' }) };
-  }
-
-  // For existing subs, ensure drip fields are set via PATCH
-  if (subId) {
-    try {
-      const patchRes = await fetch(`https://api.beehiiv.com/v2/publications/${pubId}/subscriptions/${subId}`, {
-        method: 'PATCH',
-        headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    let id = existing?.id;
+    if (!existing || existing.status !== 'active') {
+      const created = await fetch(base, {
+        method: 'POST',
+        headers,
         body: JSON.stringify({
-          custom_fields: [
-            { name: 'drip_night', value: '0' },
-            { name: 'drip_start', value: String(now) },
-            { name: 'drip_tz', value: tz },
-          ],
+          email,
+          reactivate_existing: true, // the person filled in the form again themselves
+          send_welcome_email: false,
+          utm_source: 'dreamcoherence.com',
+          utm_medium: 'website',
+          custom_fields: dripFields,
         }),
       });
-      console.log('[subscribe] PATCH status:', patchRes.status);
-    } catch (e) { console.log('[subscribe] PATCH error:', e.message); }
-  }
+      if (!created.ok) throw new Error(`create ${created.status}`);
+      id = (await created.json())?.data?.id || id;
+    }
+    if (!id) throw new Error('no subscription id');
 
-  // Send orientation
-  let emailSent = false;
-  try {
+    const patched = await fetch(`${base}/${id}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify({ custom_fields: dripFields }),
+    });
+    if (!patched.ok) throw new Error(`drip fields ${patched.status}`);
+
     const sent = await sendNight(email, 0);
-    console.log('[subscribe] orientation result:', JSON.stringify(sent));
-    emailSent = sent.ok;
+    if (!sent.ok) throw new Error(`orientation: ${sent.error}`);
   } catch (e) {
-    console.log('[subscribe] send error:', e.message);
+    console.log('[subscribe] error:', e.message);
+    return reply(502, { error: 'Signup failed' });
   }
-
-  return { statusCode: 200, body: JSON.stringify({ ok: true, sent: emailSent }) };
+  return reply(200, { ok: true, sent: true });
 };
