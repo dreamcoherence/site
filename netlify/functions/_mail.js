@@ -19,7 +19,10 @@ async function sendNight(email, n) {
       to: [email],
       subject: night.subject,
       html,
-      headers: { 'List-Unsubscribe': `<${unsubUrl(email)}>` },
+      headers: {
+        'List-Unsubscribe': `<${unsubUrl(email)}>`,
+        'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
+      },
     }),
   });
   if (!res.ok) return { ok: false, error: await res.text() };
