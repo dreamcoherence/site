@@ -364,6 +364,7 @@
       <div class="epigraph reveal">
         <p>Pharaoh had two dreams in one night, and no one in Egypt could read them. A man was brought up from the dungeon to try. He said, &ldquo;It is not in me.&rdquo; Then he told the king what the dreams meant, and what to do about the&nbsp;grain.<span class="attr">Joseph before Pharaoh · Genesis 41</span></p>
       </div>
+      <p class="reveal">Joseph read the dreams a king had at night. Brian reads the one you are having&nbsp;now.</p>
       <p class="reveal">Some doors open only in&nbsp;conversation.</p>
       <p class="reveal">Brian is taking on a few people for private work. Bring what is in front of you: a choice, a relationship, a piece of work, a dream that will not leave. We look at what it is asking, what you are already making of it, and what you would do&nbsp;next.</p>
       <p class="dim reveal">Bring what is real. That is the only&nbsp;preparation.</p>
@@ -626,7 +627,7 @@
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       const r=await fetch('/.netlify/functions/inquire',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email, topic:currentTopic, tz, message:currentTopic==='dialogue'?inquireMessage.value.trim():undefined}) });
       if(r.ok){
-        inquireTitle.innerHTML='Received. We\u2019ll be in\u00a0touch.';
+        inquireTitle.innerHTML=currentTopic==='dialogue'?'Received. Brian will write\u00a0back.':'Received. We\u2019ll be in\u00a0touch.';
         inquireEmail.style.display='none'; inquireMessage.hidden=true;
         inquireSend.style.display='none';
         setTimeout(closeInquire, 2400);
