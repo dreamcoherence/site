@@ -199,7 +199,7 @@
   .footer-social a { color:var(--ink-dim); transition:color 0.3s; display:flex; padding:4px; }
   .footer-social a:hover { color:var(--umber); }
   .footer-social svg { width:18px; height:18px; }
-  .footer-sig { font-family:var(--display); font-style:italic; font-weight:400; font-size:16px; color:var(--umber); letter-spacing:0.01em; text-align:center; }
+  .footer-sig { font-family:var(--display); font-style:italic; font-weight:400; font-size:16px; color:var(--umber); letter-spacing:0.01em; text-align:center; text-wrap:balance; }
   .footer-links { display:flex; gap:28px; flex-wrap:wrap; justify-content:center; }
   .footer-links a { font-family:var(--util); font-size:12px; letter-spacing:0.05em; color:var(--ink-dim); text-decoration:none; cursor:pointer; transition:color 0.3s; }
   .footer-links a:hover { color:var(--ink); }
@@ -284,7 +284,7 @@
       <div class="eyebrow reveal">Seven Nights</div>
       <div class="t-line reveal">Nothing changes overnight. Until one morning, everything&nbsp;has.</div>
       <p class="t-sub reveal">A free practice in seven&nbsp;letters.</p>
-      <div class="signup-form reveal"><input type="email" id="emailInput" placeholder="your email" aria-label="email"><button id="subBtn">Receive</button></div>
+      <div class="signup-form reveal"><input type="email" id="emailInput" autocomplete="email" placeholder="your email" aria-label="email"><button id="subBtn">Receive</button></div>
     </div>
   </section>
 
@@ -418,7 +418,7 @@
     <button class="inquire-close" data-close aria-label="Close">×</button>
     <div class="inquire-eyebrow" id="inquireEyebrow">INQUIRY</div>
     <div class="inquire-title" id="inquireTitle">Leave your email and we’ll be in touch.</div>
-    <input type="email" id="inquireEmail" placeholder="your email" aria-label="email">
+    <input type="email" id="inquireEmail" autocomplete="email" placeholder="your email" aria-label="email">
     <textarea id="inquireMessage" rows="4" maxlength="2000" placeholder="a line or two about what brings you" aria-label="message" hidden></textarea>
     <button id="inquireSend" class="inquire-send">Send</button>
     <div class="inquire-note" id="inquireNote">Your address goes to desk@dreamcoherence.com. Nothing is shared.</div>
@@ -558,8 +558,9 @@
         body:JSON.stringify({email, tz})
       });
       if(r.ok){
+        const d=await r.json().catch(()=>({}));
         const wrap=document.querySelector('.signup-form');
-        wrap.innerHTML='<div class="signup-confirm">Check your inbox. The first letter is on its\u00a0way.</div>';
+        wrap.innerHTML='<div class="signup-confirm">'+(d.status==='exists'?'You are already receiving them. The next letter comes at 3:33 in the afternoon, Eastern\u00a0time.':'Check your inbox. The first letter is on its\u00a0way.')+'</div>';
       } else {
         subBtn.textContent='Try again';
         subBtn.disabled=false;
