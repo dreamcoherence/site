@@ -7,3 +7,5 @@
 /dialogue      /index.html   200
 /patronage     /index.html   200
 /transmissions /index.html   200
+/pn-assets/perfect-nature.pdf /perfect-nature 301
+/netlify/*     /404.html     404!
