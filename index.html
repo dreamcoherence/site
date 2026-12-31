@@ -351,8 +351,7 @@
         </div>
         <div class="practice">
           <div class="practice-name">Immersions</div>
-          <p class="practice-line dim">Dark room retreats, available upon request: one guest at a time, hosted in the Andes of&nbsp;Ecuador.</p>
-          <a class="offer-btn" data-inquire="retreat" href="#">Inquire</a>
+          <p class="practice-line dim">Dark room retreats in the Andes of Ecuador. One guest at a time, by&nbsp;invitation.</p>
         </div>
       </div>
       <p class="flow-link reveal"><a data-nav="dialogue" href="/dialogue">Bring what is real to a private&nbsp;conversation&nbsp;→</a></p>
@@ -370,7 +369,8 @@
         <p>Pharaoh had two dreams in one night, and no one in Egypt could read them. A man was brought up from the dungeon to try. He said, &ldquo;It is not in me.&rdquo; Then he told the king what the dreams meant, and what to do about the&nbsp;grain.<span class="attr">Joseph before Pharaoh · Genesis 41</span></p>
       </div>
       <p class="reveal">Some doors open only in&nbsp;conversation.</p>
-      <p class="reveal">Brian is taking on a few people for private work. Bring what is in front of you: a choice, a relationship, a piece of work, a dream that will not leave. We look at what it is asking, what you are already making of it, and what you would do&nbsp;next.</p>
+      <p class="reveal">Brian interprets dreams: the ones you have at night, and the one you are living. He sits with one person at a time. Bring a dream that has stayed with you, or something in your life that has, and tell it as it&nbsp;happened.</p>
+      <p class="reveal">At the end of the first sitting he writes you one question, by hand. You take it to bed for seven nights, and come back to read together what came. Whether a reading is true is for you to say. Then you choose one thing to do about it, and you do&nbsp;it.</p>
       <p class="dim reveal">Bring what is real. That is the only&nbsp;preparation.</p>
       <div class="offer-actions reveal"><a class="offer-btn" data-inquire="dialogue" href="#">Write to Brian</a></div>
       <div class="offer-note reveal">What you say stays private. This is a contemplative meeting, not therapy, crisis support, or legal, medical or financial&nbsp;advice.</div>
@@ -385,6 +385,8 @@
       <h1 class="page-title reveal">This is one dreaming, walking a path of&nbsp;remembrance.</h1>
       <p class="reveal">What it gathers is offered back to the mystery that moves through us all, so the dreaming might grow lucid in more of us, and we might tend these worlds with grace. <em>The way</em> it cultivates abides through love and work and ordinary days: the dream is the dream is the&nbsp;dream.</p>
       <p class="dim reveal">Our practice arises from the confluence of nondual Kashmir Shaivism, Dzogchen and the dream and sleep yogas of the Bön tradition, Advaita Vedanta&rsquo;s realization of Turiya, Daoist internal alchemy, the Sufi path of the heart, the mystical cartography of Kabbalah, and the flower-and-song of the Nahua sages. It is further informed by modern explorers of consciousness and the imaginal, including William James, Carl Jung, Henry Corbin, Neville Goddard, Peter Kingsley and others, while remaining attentive to the growing consilience between these perennial insights and the leading edge of scientific&nbsp;inquiry.</p>
+      <p class="reveal">Dream Coherence is a practice for living awake in the dream of your life. We help people find the dream that is theirs, and answer it with their&nbsp;lives.</p>
+      <p class="reveal">Brian is in his third decade on this path, studying and practicing with the mystics of many traditions, with an open heart for the mystery and a discerning mind for what proves true in an ordinary life. Dream Coherence is what he has gathered, and what he is still&nbsp;learning.</p>
       <!-- PRESENCE · one photograph, small and quiet, the only appearance on the site. -->
       <figure class="presence-fig reveal"><img class="presence" src="/presence.jpg" alt="Brian, founder of Dream Coherence, among the leaves." loading="lazy" width="620" height="930"><figcaption class="presence-cap">Brian, founder</figcaption></figure>
       <!-- THE RETURN · the site ends where it began, one turn deeper: the spiral carries the reader home. -->
@@ -411,7 +413,7 @@
       <a href="https://x.com/dreamcoherence" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
     </div>
     <div class="footer-sig">Recognize the dream in order to author it on purpose.</div>
-    <div class="footer-links"><a data-nav="work" href="/work">The Work</a><a data-nav="practice" href="/practice">Practice</a><a data-nav="dialogue" href="/dialogue">Dialogue</a><a href="/foundation">Foundation</a><a data-nav="about" href="/about">About</a><a data-nav="patronage" href="/patronage">Patronage</a></div>
+    <div class="footer-links"><a data-nav="work" href="/work">The Work</a><a data-nav="practice" href="/practice">Practice</a><a data-nav="dialogue" href="/dialogue">Dialogue</a><a href="/foundation">Foundation</a><a data-nav="about" href="/about">About</a></div>
     <div class="footer-copy">© Dream Coherence. All recognitions are the reader&rsquo;s own. <span class="footer-bindu">◯</span></div>
   </footer>
 
@@ -506,7 +508,7 @@
     home:['Dream Coherence · Become lucid within the dream of life','Become lucid within the dream of life. A living practice of awareness, freedom, and flourishing.'],
     work:['The Work · Dream Coherence','Why waking life behaves like a dream, and what that makes possible.'],
     practice:['Practice · Dream Coherence','The daily art of lucidity: simple practices for waking, dream, and sleep. Begin with Seven Nights, free.'],
-    dialogue:['Dialogue · Dream Coherence','Private conversation with Brian, founder of Dream Coherence, about what is in front of you.'],
+    dialogue:['Dialogue · Dream Coherence','Brian, founder of Dream Coherence, interprets dreams: the ones you have at night, and the one you are living.'],
     about:['About · Dream Coherence','Where this work comes from: the lineages and the life that carry it.'],
     patronage:['Patronage · Dream Coherence','Supporting the work.']
   };
@@ -632,7 +634,7 @@
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       const r=await fetch('/.netlify/functions/inquire',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email, topic:currentTopic, tz, message:currentTopic==='dialogue'?inquireMessage.value.trim():undefined}) });
       if(r.ok){
-        inquireTitle.innerHTML='Received. We\u2019ll be in\u00a0touch.';
+        inquireTitle.innerHTML=currentTopic==='dialogue'?'Received. Brian will write\u00a0back.':'Received. We\u2019ll be in\u00a0touch.';
         inquireEmail.style.display='none'; inquireMessage.hidden=true;
         inquireSend.style.display='none';
         setTimeout(closeInquire, 2400);
