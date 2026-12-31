@@ -10,14 +10,19 @@ const unsubUrl = (email) =>
 async function sendNight(email, n) {
   const night = NIGHTS[n];
   if (!night) return { ok: false, error: 'no such night' };
-  const html = night.html.replaceAll('{{UNSUB_URL}}', unsubUrl(email));
+  return sendMail(email, night);
+}
+
+// letter = { subject, html }, with {{UNSUB_URL}} where the unsubscribe link goes.
+async function sendMail(email, letter) {
+  const html = letter.html.replaceAll('{{UNSUB_URL}}', unsubUrl(email));
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: process.env.MAIL_FROM || 'Dream Coherence <night@dreamcoherence.com>',
       to: [email],
-      subject: night.subject,
+      subject: letter.subject,
       html,
       headers: {
         'List-Unsubscribe': `<${unsubUrl(email)}>`,
@@ -29,4 +34,4 @@ async function sendNight(email, n) {
   return { ok: true };
 }
 
-module.exports = { token, unsubUrl, sendNight };
+module.exports = { token, unsubUrl, sendNight, sendMail };
