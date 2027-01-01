@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dream Coherence Conversations · An invitation</title>
+<meta name="claude:search" content="An invitation page for guests of Dream Coherence Conversations, a podcast. It explains what the conversation is like, how the 90 minutes are used, and what the guest is promised afterwards. Pale parchment ground, gold spiral, dawn over water.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF7F0">
+<meta name="color-scheme" content="light">
+<meta name="description" content="An unhurried hour to share your work, your gifts, and the way you see.">
+<meta property="og:title" content="An invitation to Dream Coherence Conversations">
+<meta property="og:description" content="An unhurried hour to share your work, your gifts, and the way you see.">
+<meta property="og:image" content="https://dreamcoherence.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme:light;
+    --parchment:#FAF7F0; --ink:#111; --umber:#73532D; --gold:#C49A4F; --gold-soft:#D8B978;
+    --body-ink:rgba(17,17,17,.86); --dim:rgba(17,17,17,.66); --line:rgba(115,83,45,.2);
+    --display:'Fraunces',Georgia,serif; --body:'EB Garamond',Georgia,serif; --util:'Inter',system-ui,sans-serif; }
+  * { box-sizing:border-box; margin:0; min-width:0; }
+  body { background:var(--parchment); color:var(--body-ink); font:400 20px/1.65 var(--body); -webkit-font-smoothing:antialiased; overflow-x:clip; }
+  img { display:block; max-width:100%; height:auto; }
+  a { color:var(--umber); text-underline-offset:4px; text-decoration-color:var(--gold); }
+  a:focus-visible { outline:2px solid var(--umber); outline-offset:4px; }
+  h1,h2,h3 { font-family:var(--display); font-style:italic; font-weight:400; color:var(--ink); text-wrap:balance; }
+  h2 { font-size:clamp(28px,4vw,40px); line-height:1.18; }
+  p { text-wrap:pretty; }
+  .label { font:500 12px/1.4 var(--util); letter-spacing:.3em; text-transform:uppercase; color:var(--umber); }
+  .w { width:min(1040px,100%); margin-inline:auto; padding-inline:clamp(22px,5vw,48px); }
+
+  .hero { position:relative; min-height:min(100svh,860px); display:flex; flex-direction:column; align-items:center; text-align:center; padding:clamp(36px,6vh,64px) 24px clamp(190px,30vh,290px); overflow:hidden; isolation:isolate;
+    background:radial-gradient(900px 620px at 50% 8%, rgba(236,205,124,.34), rgba(229,211,190,.2) 45%, transparent 72%); }
+  .hero::after { content:''; position:absolute; inset:auto 0 0; height:clamp(230px,40vh,380px); z-index:-1; background:url('horizon.webp') center top/cover no-repeat;
+    -webkit-mask-image:linear-gradient(transparent,#000 42%,#000 80%,transparent); mask-image:linear-gradient(transparent,#000 42%,#000 80%,transparent); }
+  .hero img { width:clamp(132px,17vw,176px); margin:clamp(22px,4vh,40px) 0 clamp(24px,4vh,40px); }
+  .hero h1 { font-size:clamp(40px,6.6vw,72px); line-height:1.08; max-width:13em; }
+  .hero p { font-size:clamp(20px,2.3vw,24px); line-height:1.5; max-width:27em; margin-top:22px; color:var(--dim); }
+
+  section { padding-block:clamp(60px,9vw,104px); }
+  .letter { max-width:680px; margin-inline:auto; }
+  .letter p { font-size:clamp(21px,2.4vw,24px); line-height:1.62; }
+  .letter p + p { margin-top:26px; }
+  .letter .open { font-family:var(--display); font-style:italic; font-size:clamp(26px,3.5vw,36px); line-height:1.34; color:var(--ink); text-wrap:balance; }
+
+  .time { background:#F1E7D6; }
+  .thread { display:grid; grid-template-columns:18fr 55fr 17fr; margin-top:clamp(56px,7vw,76px); position:relative; }
+  .thread div { border-top:2px solid var(--gold-soft); padding:26px 18px 0 0; position:relative; }
+  .thread div:nth-child(2) { border-top:6px solid var(--gold); margin-top:-2px; padding:26px 24px 0; }
+  .thread div:nth-child(3) { padding:26px 0 0 18px; }
+  .thread div:nth-child(1)::before, .thread div:nth-child(3)::after { content:''; position:absolute; top:-8px; width:14px; height:14px; border-radius:50%; background:var(--gold); }
+  .thread div:nth-child(1)::before { left:0; } .thread div:nth-child(3)::after { right:0; }
+  .thread h3 { font-size:clamp(20px,2.4vw,26px); line-height:1.25; }
+  .thread p { font-size:18px; line-height:1.5; color:var(--dim); margin-top:8px; }
+  .after { margin-top:44px; max-width:36em; }
+
+  h2.small { font-size:24px; color:var(--umber); }
+  .promises { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 clamp(32px,6vw,72px); margin-top:20px; }
+  .first { grid-column:1/-1; padding:0 0 clamp(36px,5vw,52px); }
+  .promises .first h3 { font-size:clamp(30px,4.8vw,52px); line-height:1.14; max-width:15em; }
+  .first p { margin-top:18px; max-width:35em; font-size:21px; }
+  .promises > div:not(.first) { border-top:1px solid var(--line); padding:26px 0 34px; }
+  .promises h3 { font-size:25px; line-height:1.25; }
+  .promises > div:not(.first) p { margin-top:8px; font-size:19px; line-height:1.55; }
+
+  .hear { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:clamp(28px,5vw,60px); align-items:center; border-top:1px solid var(--line); padding-top:clamp(52px,7vw,84px); }
+  .hear img { width:100%; border-radius:4px; box-shadow:0 24px 50px -30px rgba(115,83,45,.7); }
+  .hear p { margin-top:14px; }
+  .close { text-align:center; background:linear-gradient(var(--parchment),#F1E0BD); padding-bottom:clamp(72px,10vw,120px); }
+  .close p { max-width:30em; margin:20px auto 0; }
+  footer { background:#F1E0BD; border-top:1px solid var(--line); text-align:center; padding:28px 24px 36px; font:italic 400 17px/1.5 var(--display); color:var(--umber); }
+
+  @media (max-width:700px) {
+    .promises, .hear { grid-template-columns:minmax(0,1fr); }
+    .thread { grid-template-columns:minmax(0,1fr); border-left:2px solid var(--gold-soft); margin-left:7px; }
+    .thread div, .thread div:nth-child(2), .thread div:nth-child(3) { border:0; margin:0; padding:0 0 30px 26px; }
+    .thread div:nth-child(2) { padding-block:26px 56px; }
+    .thread div:nth-child(2)::before { content:''; position:absolute; left:-4px; top:22px; bottom:26px; width:6px; border-radius:3px; background:var(--gold); }
+    .thread div:nth-child(3) { padding-bottom:0; }
+    .thread div:nth-child(1)::before { left:-8px; top:8px; }
+    .thread div:nth-child(3)::after { left:-8px; right:auto; top:auto; bottom:0; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="label">Dream Coherence Conversations</div>
+  <img src="mark-luminous-alpha.webp" alt="" width="720" height="720">
+  <h1>A conversation with room&nbsp;in&nbsp;it</h1>
+  <p>An invitation to share your work, your gifts, and the way you&nbsp;see.</p>
+</header>
+
+<main>
+<section class="w"><div class="letter">
+  <p class="open">We love your work, and what you are bringing into the collective dream of life.</p>
+  <p>We would like to know more of it: what you make and offer, how you came to it, and what you have learned to see that others may not have noticed yet.</p>
+  <p>Dream Coherence is a living practice of awareness, freedom, and flourishing. In these conversations Brian, its founder, sits down with one person at a time and gives their work a full hour.</p>
+</div></section>
+
+<section class="time"><div class="w">
+  <h2>We hold 90 minutes, with a spacious start and close</h2>
+  <div class="thread">
+    <div><h3>Arrive</h3><p>Say hello, settle in, check the sound.</p></div>
+    <div><h3>Talk for 50 to 60 minutes</h3><p>One recorded conversation, by video, from wherever you are. We send a few themes beforehand. Change any of them, or add your own.</p></div>
+    <div><h3>Close</h3><p>Time to land, and to tell us what to share.</p></div>
+  </div>
+  <p class="after">If you only have an hour, that is enough. A quiet room and a laptop are all you need.</p>
+</div></section>
+
+<section class="w">
+  <h2 class="small">What you can count on</h2>
+  <div class="promises">
+    <div class="first"><h3>Nothing is posted without your permission.</h3><p>You see the episode and every clip first. If there is something you would rather leave out, we take it out.</p></div>
+    <div><h3>Clips made for you</h3><p>Somewhere between 2 and 6 short clips of you, yours to share on your own pages. We share them on ours too.</p></div>
+    <div><h3>Your name on all of it</h3><p>We tag you in everything, and point people to whatever you choose: a book, an offering, a cause, a friend.</p></div>
+    <div><h3>The raw files</h3><p>Ask, and the full recording is yours too.</p></div>
+    <div><h3>Sharing it together</h3><p>If you would repost the clips, we would really appreciate it. You can find us as @dreamcoherence.</p></div>
+  </div>
+</section>
+
+<section class="w" style="padding-top:0"><div class="hear">
+  <a href="https://youtu.be/tKhh764XDtA"><img src="conversation-01.jpg" alt="Matthew Pirkowski and Brian in the first conversation, Coherence in the age of intelligence" width="1120" height="630"></a>
+  <div><h2>Hear the first one</h2><p>Matthew Pirkowski and Brian on coherence in the age of intelligence.</p><p><a href="https://youtu.be/tKhh764XDtA">Watch on YouTube</a></p></div>
+</div></section>
+
+<section class="close"><div class="w">
+  <h2>If this calls to you, reply to the note that brought you here</h2>
+  <p>We will find a time that suits you. If you would rather meet first, we are glad to have a short call before.</p>
+</div></section>
+</main>
+<footer>Become lucid within the dream of life.</footer>
+</body>
+</html>
