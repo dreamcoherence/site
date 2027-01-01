@@ -12,7 +12,7 @@ const page = (statusCode, inner) => ({
 
 const HOME = '<a href="https://dreamcoherence.com" style="color:#73532D;">dreamcoherence.com</a>';
 const DESK = '<a href="mailto:desk@dreamcoherence.com" style="color:#73532D;">desk@dreamcoherence.com</a>';
-const LEFT = `<p>The practice pauses here.</p><p style="color:#6B6157;margin-top:16px;">Whenever it calls again, the door stays open at ${HOME}.</p>`;
+const LEFT = `<p>You are off the list.</p><p style="color:#6B6157;margin-top:16px;">No more letters will come. If you ever want to begin again, you can at ${HOME}.</p>`;
 const FAILED = `<p>That did not go through.</p><p style="color:#6B6157;margin-top:16px;">Please try once more, or write to ${DESK} and we will take you off the list.</p>`;
 const BAD_LINK = `<p>This link is incomplete.</p><p style="color:#6B6157;margin-top:16px;">Write to ${DESK} and we will take you off the list.</p>`;
 const ASK = '<p>Stop the letters?</p><form method="POST" style="margin-top:24px;"><button type="submit" style="font-family:Georgia,serif;font-size:17px;color:#111111;background:#FFFFFF;border:1px solid #B9A37F;border-radius:999px;padding:12px 28px;cursor:pointer;">Unsubscribe</button></form>';
